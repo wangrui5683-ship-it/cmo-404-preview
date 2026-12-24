@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>会员弹窗 · 设计预览 · Trucker Path</title>
+<body style="margin:0;overflow:hidden"><div id="review" class="poi-summary"></div>
+<template>
+<link rel="stylesheet" href="src/review/board.css?v=8171ed384d">
+<link rel="stylesheet" href="src/review/review-views.css">
+<link rel="stylesheet" href="src/review/poi-state-preview.css">
+<header class="bar">
+  <nav class="review-views" aria-label="预览视图"><button type="button" id="exit">页面预览</button><button type="button" id="board-tab" aria-current="page">画板视图</button></nav>
+  <h1>CMO-404 · 会员弹窗 <span>816 × 420</span></h1>
+  <div class="zoom" role="group" aria-label="画板缩放">
+    <button id="minus" aria-label="缩小">−</button><output id="scale"></output><button id="plus" aria-label="放大">+</button>
+    <button id="fit">适应宽度</button>
+  </div>
+  <button id="play-current" aria-label="Play 当前画板">▶ Play</button>
+</header>
+<main id="viewport" aria-label="状态画板" tabindex="0"><div id="canvas-space"><div id="canvas"></div></div></main>
+<div class="poi-player-viewport"><iframe id="live-preview" title="页面预览" hidden></iframe></div>
+</template>
+<script type="importmap">
+{"imports":{
+ "./src/review/board.js":"./src/review/board.js?v=8171ed384d",
+ "./src/review/gestures.mjs":"./src/review/gestures.mjs?v=8171ed384d",
+ "./src/review/membership-states.js":"./src/review/membership-states.js?v=8171ed384d"
+}}
+</script>
+<script type="module" src="src/review/board-scenes.js?v=8171ed384d"></script></body></html>

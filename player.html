@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>会员弹窗 · 页面预览</title>
+<link rel="stylesheet" href="src/review/poi-state-preview.css">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#e9edf2;color:#011932;font:14px system-ui,sans-serif}
+iframe{display:block;border:0}main,.desktop,.desktop .example,.desktop iframe{height:100%;width:100%}
+.mobile,.mobile .example,.mobile iframe{width:100%;height:100%}
+.module{width:max-content;min-width:100%;padding:24px 36px 48px}
+.module .example{overflow:clip;width:var(--popup);margin:0 auto 36px}
+.module .example:has([data-art]){width:400px}.module iframe{width:854px;border-radius:18px;box-shadow:0 4px 16px #01193212}
+h4{font-size:17px;margin:0 0 14px}
+h4 small{color:#647587;font-weight:400}
+#entry:not([hidden]){height:100%;display:grid;justify-items:center;align-content:center;gap:18px}
+#entry a{background:#1688ca;color:white;font-weight:600;padding:10px 20px;border-radius:6px;text-decoration:none}
+</style>
+<main><div id="entry" hidden>
+ <strong>请从画板选择要预览的会员弹窗</strong>
+ <a href="./compact.html?view=board&amp;flow=standard&amp;preview=desktop-routes">打开设计画板</a>
+</div></main>
+<script>
+const entry=document.getElementById('entry');
+if(location.protocol!=='file:'){
+ const base=location.pathname.endsWith('/src/review/player.html')?'../../':'./';
+ entry.querySelector('a').href=base+'compact.html?view=board&flow=standard&preview=desktop-routes';
+}
+const query=new URLSearchParams(location.search);
+if(location.protocol==='file:'||location.pathname.endsWith('/src/review/player.html')||!query.get('id'))entry.hidden=false;
+</script>
+<script type="module">
+async function start(){
+const [{popupWidth,cardsFor,buildSurface,mount},{installPreviewMenu}]=await Promise.all([
+ import('./src/review/membership-states.js?v=8171ed384d'),import('./src/review/poi-preview-menu.js')
+]);
+const card=cardsFor().find(c=>c.id===query.get('id'));
+if(!card){entry.hidden=false;return}
+const surface=buildSurface(card,true);
+surface.style.setProperty('--popup',popupWidth+'px');
+entry.replaceWith(surface);
+const frames=[...surface.querySelectorAll('iframe')];
+let menu;
+for(const f of frames){
+ mount(f,card,true,frame=>{
+  const doc=frame.contentDocument;
+  const close=()=>document.dispatchEvent(new Event('poi-state-close'));
+  doc.addEventListener('pointerdown',close,true);
+  // The outer player owns scrolling, including over fixed or clipped artwork.
+  // Leave normal document scrolling alone once a page dialog has closed.
+  doc.addEventListener('wheel',event=>{
+   if(event.ctrlKey||event.metaKey||event.defaultPrevented||!doc.querySelector('#modal[open]'))return;
+   if(event.target.closest('input,textarea,select,[contenteditable]'))return;
+   const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1;
+   if(document.scrollingElement.scrollHeight>innerHeight||document.scrollingElement.scrollWidth>innerWidth){
+    event.preventDefault();
+    window.scrollBy({left:event.deltaX*unit,top:event.deltaY*unit,behavior:'instant'});
+   }
+  },{passive:false});
+  doc.addEventListener('keydown',e=>{
+   if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+   const distance={PageUp:-innerHeight,PageDown:innerHeight,ArrowUp:-48,ArrowDown:48};
+   if(Object.hasOwn(distance,e.key)){e.preventDefault();window.scrollBy(0,distance[e.key])}
+  });
+  doc.addEventListener('contextmenu',event=>{
+   if(event.altKey||doc.querySelector('dialog[open]:not(#modal),[aria-modal="true"]'))return;
+   const item=frame.hit(event.clientX,event.clientY);
+   if(!item)return;
+   event.preventDefault();
+   const r=frame.getBoundingClientRect();
+   menu.openFor(item,r.left+event.clientX,r.top+event.clientY);
+  });
+  frame.addEventListener('return-to-board',()=>frameElement.dispatchEvent(new Event('return-to-board')));
+ });
+}
+const modules=frames.flatMap(f=>f.modules);
+if(modules.length)menu=installPreviewMenu(modules);
+}
+if(entry.hidden)start().catch(error=>{console.error(error);entry.hidden=false});
+</script></html>

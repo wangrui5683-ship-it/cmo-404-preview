@@ -1,0 +1,94 @@
+:host{font:14px/1.45 system-ui,-apple-system,sans-serif;color:#011932;background:#f5f7f9;--blue:#146fa3}
+*{box-sizing:border-box}:host{margin:0;height:100dvh;display:flex;flex-direction:column}button,a,select{font:inherit;color:inherit}button,select{cursor:pointer}button,a{border:0;border-radius:6px;background:transparent;padding:6px 10px;text-decoration:none}button:hover,a:hover{background:#edf6fb}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid #1688ca;outline-offset:2px}[hidden]{display:none!important}
+.bar{display:flex;align-items:center;gap:16px;padding:8px 18px;min-height:52px;background:white;border-bottom:1px solid #dce2e7;position:relative;z-index:2}
+h1,h2,h3{margin:0}h1{font-size:16px;font-weight:650}.bar a,#back{color:var(--blue)}select{padding:5px 8px;border:1px solid #dce2e7;border-radius:6px;background:white}.zoom{display:flex;align-items:center;margin-left:auto}.zoom output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}.zoom button:is(#minus,#plus){font-size:18px}#back{margin-left:auto}
+.bar h1 span{margin-left:8px;color:#647587;font-size:14px;font-weight:500;white-space:nowrap}
+#viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f3f5f7;overflow-anchor:none}
+:host(.poi-cards) #viewport{background:#c7cdd4}
+#canvas-space{position:relative;overflow:clip;min-width:100%}
+#canvas{
+  --page-width:1920px;
+  position:absolute;top:0;left:0;width:max-content;
+  display:grid;grid-auto-flow:column;grid-template-rows:auto auto auto;gap:300px 56px;padding:48px;
+  transform-origin:top left;transform:scale(var(--s,1));
+}
+#canvas h2{margin-bottom:24px;font-size:36px}
+#canvas h3{font-size:28px;font-weight:550;line-height:1.45}
+article>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.play{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:28px;font-weight:600;padding:6px 14px}
+.play svg{width:26px;height:26px;fill:currentColor}
+.surface{width:var(--page-width);height:1080px;overflow:clip;background:white;outline:1px solid #dce2e7;border-radius:6px}
+.surface iframe{display:block;width:var(--page-width);height:1080px;border:0;pointer-events:none}
+:host(.poi-cards) .surface iframe{pointer-events:auto}
+:host(.playing) .bar > :not(.review-views){display:none}
+.poi-state-tools {display:none;margin-left:auto;align-items:center;gap:14px;color:#64748b;font-size:12px}
+:host(.playing) .bar > .poi-state-tools:not([hidden]) {display:flex}
+.poi-state-tools button {display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid #dce2e7;border-radius:7px;color:#18334d;font:500 13px/20px system-ui;padding:5px 10px;cursor:pointer}
+.poi-state-tools button:is(:hover,[aria-expanded="true"]) {color:#056da8;background:#eff8ff;border-color:#a7d5f4}
+.poi-state-tools b:not([hidden]) {background:#128aca;color:white;font:600 11px/17px system-ui;min-width:17px;border-radius:10px}
+@media(max-width:540px){.poi-state-tools span {display:none}}
+#live-preview{display:block;flex:1;min-height:0;width:100%;border:0;background:white}
+@media(max-width:640px){.bar{gap:5px;flex-wrap:wrap;padding:6px 8px}.bar h1{font-size:14px}.zoom{gap:0}.zoom button{padding:4px 7px}}
+
+#play-current{background:#1688ca;color:white;font-weight:600}
+.step-page[aria-current=true] .surface{outline:2px solid #1688ca}
+#viewport[data-hand]{cursor:grab;user-select:none}
+#viewport[data-hand] #canvas, #viewport[data-hand] #canvas *{pointer-events:none}
+#viewport[data-dragging]{cursor:grabbing;user-select:none}
+#live-preview{align-self:center}
+
+:host(.poi-summary) #canvas {
+  display: block;
+  padding: 32px 48px 48px;
+}
+.phone-pages .play {font-size:18px}
+:host(.playing) .poi-player-viewport.phone-preview {
+  justify-content:center;align-items:center;background:#e9edf2;
+}
+:host(.playing) .poi-player-viewport.phone-preview #live-preview {
+  align-self:center;height:100%;box-shadow:0 2px 16px #152f4814;
+}
+.bar{flex-wrap:wrap}
+#viewport{user-select:none}
+.poi-board-row{display:flex;align-items:flex-start;gap:48px;width:max-content}
+.poi-board-row[data-row=module]{gap:72px;margin:96px 0}
+#canvas .card{width:var(--w);flex:none}
+#canvas .surface{width:100%;height:auto}
+#canvas .surface iframe{width:100%;height:auto}
+#canvas .desktop iframe{height:1080px}
+#canvas .mobile iframe{height:844px}
+#canvas .module{padding:40px 48px;background:#fff}
+#canvas .module iframe{height:420px;border-radius:18px;box-shadow:0 2px 14px #01193217}
+#canvas .module .example+.example{margin-top:48px}
+#canvas .module h4{font-size:21px;margin:0 0 14px;font-weight:550}
+#canvas .module h4 small{color:#647587;font-weight:400}
+#canvas .card[data-kind=module] .play{font-size:22px}
+#canvas [data-kind=module] h3{font-size:24px}
+#canvas [data-kind=mobile] .play{font-size:18px;padding-inline:6px}
+#canvas .card header{min-height:54px}
+#canvas .card header span{color:#647587;font-size:21px;margin-right:auto}
+#canvas .card[aria-current=true] .surface{outline:calc(2px / var(--s,1)) solid #1688ca}
+#canvas .card[aria-current=true] h3{color:#146fa3}
+#canvas .card .play svg{width:.95em;height:.95em}
+.poi-player-viewport{display:none}
+:host(.playing) .poi-player-viewport{display:flex;flex:1;min-height:0;overflow:auto;background:#e9edf2}
+#live-preview{height:100%;flex:none;margin:auto}
+#live-preview:not([data-mobile]):not([data-module]){min-width:var(--minimum)}
+#live-preview[data-mobile]{max-height:844px;max-width:390px;box-shadow:0 2px 16px #152f4814}
+#viewport:focus-visible{outline:none}
+@media(max-width:850px){.bar{gap:8px}.zoom{margin-left:auto}}
+@media(max-width:620px){.bar h1{display:none}.zoom{margin-left:0}#play-current{margin-left:auto}}
+#canvas .module .example{overflow:clip}
+#canvas .module .example iframe{width:854px}
+#art .module{display:grid;grid-template-columns:repeat(3,400px);gap:44px 32px}
+#canvas #art .module .example{margin:0}
+#canvas .card[data-kind=mobile] header{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:center;
+}
+#canvas .card[data-kind=mobile] header h3{font-size:17px;line-height:1.3}
+#canvas .card[data-kind=mobile] header span{font-size:14px;grid-column:1}
+#canvas #mobile-dispatch header span{white-space:pre-line;grid-column:1/-1}
+#canvas #mobile-dispatch header .play{grid-row:1}
+#canvas .card[data-kind=mobile] header .play{grid-column:2;grid-row:1/3}
+#canvas .card[data-kind=module] header span{font-size:17px}
+#canvas #art .module h4{font-size:18px}

@@ -1,0 +1,33 @@
+#poi-preview-menu {
+  position:fixed;z-index:2147483646;width:min(326px,calc(100vw - 16px));max-height:min(618px,calc(100dvh - 16px));
+  display:flex;flex-direction:column;box-sizing:border-box;background:white;border:1px solid #dce5ee;
+  border-radius:13px;box-shadow:0 14px 44px #01264622,0 3px 9px #0126460d;
+  color:#0f253c;font:400 13px/1.5 system-ui,sans-serif;letter-spacing:normal;overflow:hidden;
+}
+#poi-preview-menu[hidden] {display:none}
+#poi-preview-menu :is(header,footer) {display:flex;align-items:center;justify-content:space-between;flex:none;background:white}
+#poi-preview-menu header {padding:13px 16px 11px;border-bottom:1px solid #edf1f5}
+#poi-preview-menu strong {font-weight:600;font-size:14px}
+#poi-preview-menu small {font:400 12px/1.5 system-ui,sans-serif;color:#66798b;text-align:right}
+#poi-preview-menu > div {position:relative;overflow-y:auto;overscroll-behavior:contain;padding:5px;scrollbar-width:thin}
+#poi-preview-menu button {
+  appearance:none;display:flex;align-items:center;gap:8px;position:relative;margin:0;padding:9px 30px 9px 11px;
+  background:transparent;border:0;border-radius:7px;width:100%;text-align:left;color:inherit;
+  cursor:pointer;font:500 13px/20px system-ui,sans-serif;letter-spacing:normal;text-transform:none;
+}
+#poi-preview-menu button small {margin-left:auto}
+#poi-preview-menu button:hover {background:#f2f6fa}
+#poi-preview-menu button:focus-visible {outline:2px solid #158ac7;outline-offset:-2px}
+#poi-preview-menu button[aria-checked=true] {color:#056ca8;background:#eaf6ff}
+#poi-preview-menu button.changed small {color:#0875b6}
+#poi-preview-menu button[aria-checked=true]::after, #poi-preview-menu button[data-module]::after {
+  content:"";position:absolute;right:13px;width:6px;height:6px;
+  border-right:1.5px solid #728699;border-bottom:1.5px solid #728699;transform:rotate(-45deg);
+}
+#poi-preview-menu button[aria-checked=true]::after {height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#poi-preview-menu footer {padding:5px;border-top:1px solid #edf1f5}
+#poi-preview-menu footer button {width:auto;padding:6px 11px;color:#0673b4}
+#poi-preview-menu footer button:only-child:not(.all-modules) {margin-left:auto}
+#poi-preview-menu footer .all-modules::before {
+  content:"";width:6px;height:6px;border-bottom:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(45deg)
+}
